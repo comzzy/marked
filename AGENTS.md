@@ -2,6 +2,8 @@
 
 Instructions and guidelines for AI agents and LLMs writing code in `marked`.
 
+- **Node.js Version**: 16+
+
 ---
 
 ## 1. Project Overview & Core Architecture
@@ -10,7 +12,7 @@ Instructions and guidelines for AI agents and LLMs writing code in `marked`.
 
 ### Code Pipeline
 
-All core source code lives in `src/` (written in TypeScript):
+All core source code lives in `source/` (written in TypeScript):
 
 1. **Pre-processing**: `Hooks.preprocess(markdown)` allows pre-transformation of markdown source.
 2. **Block Tokenization**: `Lexer.lex(src)` processes block-level rules using regular expressions defined in `rules.ts` and token methods in `Tokenizer.ts`.
@@ -79,12 +81,13 @@ npm run build
 
 - `npm run build:esbuild`: Fast build using esbuild. Use this during iterative development and test runs.
 - `npm run test:only`: Builds and runs spec tests and unit tests with Node's `--test-only` flag.
-- `npm run test:unit`: Runs all unit tests (`test/unit/*.test.js`).
+- `npm run test:units`: Runs all unit tests (`test/unit/*.test.js`).
 - `npm run test:specs`: Runs the spec test suite (CommonMark, GFM, new, original, redos).
 - `npm run test:lint` / `npm run lint`: Runs ESLint / auto-fixes formatting.
 - `npm run test:types`: Validates TypeScript types (`tsc` + `attw`).
 - `npm run test:recheck`: Runs `recheck` to scan regex patterns for exponential or polynomial backtracking (run when backtracking concerns are noted). Supports filtering with dot notation and an optional `--safe` flag (e.g. `npm run test:recheck -- other.endingHash`, `npm run test:recheck -- inline`, `npm run test:recheck -- --safe`). By default, safe regexps are omitted from output unless `--safe` is specified.
 - `npm run test`: Full test suite (cleans build, builds docs, runs spec, unit, umd, cjs, types, lint).
+- `npm publish`: Publishes a release to npm (maintainers only).
 - `npm run bench`: Runs performance benchmark comparisons against CommonMark and Markdown-it.
 - `npm run rules`: Outputs the compiled regex rules from `src/rules.ts` (e.g. `npm run rules -- block.gfm.item`).
 - `npm run build:reset`: Cleans up `./lib` and `./public` build artifacts.
