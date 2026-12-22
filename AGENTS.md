@@ -2,7 +2,7 @@
 
 Instructions and guidelines for AI agents and LLMs writing code in `marked`.
 
-- **Node.js Version**: 16+
+- **Node.js Version**: >= 20
 
 ---
 
@@ -81,7 +81,7 @@ npm run build
 
 - `npm run build:esbuild`: Fast build using esbuild. Use this during iterative development and test runs.
 - `npm run test:only`: Builds and runs spec tests and unit tests with Node's `--test-only` flag.
-- `npm run test:units`: Runs all unit tests (`test/unit/*.test.js`).
+- `npm run test:unit`: Runs all unit tests (`test/unit/*.test.js`).
 - `npm run test:specs`: Runs the spec test suite (CommonMark, GFM, new, original, redos).
 - `npm run test:lint` / `npm run lint`: Runs ESLint / auto-fixes formatting.
 - `npm run test:types`: Validates TypeScript types (`tsc` + `attw`).
